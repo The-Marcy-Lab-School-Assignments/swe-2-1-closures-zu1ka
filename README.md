@@ -70,6 +70,13 @@ Short response questions can be found in the `src/short-response.md` file. Write
 
 What are the core principles of encapsulation in object-oriented programming?
 
+Encapsulation means keeping an object’s data safe and private. It’s when you put the data and the functions that work with that data together in one place, and you don’t let other parts of the program change the data directly.
+Instead, you give them special ways (like methods) to see or update the data. This helps protect it from being changed by accident and makes your code easier to manage.
+It’s kind of like having a phone. You can use the buttons and screen, but you can’t reach inside and mess with the phone’s parts.
+
+
+
+
 ### Prompt 2
 
 The code snippet below is an example of a **closure**.
@@ -84,6 +91,12 @@ const multiplesOfFive = multiplyNumsBy([1,2,3,4], 5); // [5, 10, 15, 20]
 
 First, define what a **closure** is in your own words and then explain how this example includes a closure.
 
+
+A closure is when a function remembers and can use variables from the place where it was created, even after that place has finished running.
+In this example, the inner function (num) => num * multiplier is a closure because it uses the variable multiplier, which comes from the outer function multiplyNumsBy. Even though multiplier isn’t defined inside the inner function, JavaScript “remembers” it from the outer scope.
+So when nums.map() runs, each inner function call still has access to multiplier through the closure. That’s how it knows what number to multiply by.
+
+
 ### Prompt 3
 
 Consider the code snippet below showing a factory function for creating animal objects. The `makeNoise` method is not working as intended:
@@ -93,7 +106,7 @@ const makeAnimal = (name, species, sound) => {
   const animal = {
     name: name,
     species: species,
-    makeNoise: () => {
+    makeNoise: function (){
       console.log(`${this.name} the ${this.species} says ${sound}`)
     }
   }
@@ -112,6 +125,13 @@ First, define the `this` keyword.
 Then, explain why the `makeNoise` method is not working (why are `this.name` and `this.species` returning `undefined`?).
 
 Finally, update the code snippet above to fix it.
+
+
+
+The this keyword refers to the object that owns or is calling the function. It lets the function access the object’s own properties.
+In the code, the makeNoise method doesn’t work because it’s written as an arrow function. Arrow functions don’t have their own this; they use the this from where they were created. In this case, that means this doesn’t point to the animal object, so this.name and this.species come back as undefined.
+To fix it, the makeNoise method should be written as a normal function instead of an arrow function. That way, this will correctly refer to the animal object, and the method will be able to access its name and species properly.
+
 
 ## From Scratch
 
